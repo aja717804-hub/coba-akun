@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPMB Online - SDIT ANNIHAYAH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1b4332; /* Hijau Tua */
+            --secondary-color: #2d6a4f; /* Hijau Sedang */
+            --accent-color: #52b788; /* Hijau Muda */
+            --light-bg: #f4f9f4; /* Background Terang */
+            --text-color: #2d3748;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--primary-color);
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        /* Pembatasan Jam Kerja */
+        #time-restriction-screen {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        #time-restriction-screen h2 {
+            color: #e63946;
+            margin-bottom: 15px;
+        }
+
+        /* Page Sambutan */
+        .header-title {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 15px;
+        }
+
+        .sambutan-kepsek {
+            text-align: justify;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            color: #4a5568;
+            background: #f9fdfa;
+            padding: 20px;
+            border-left: 4px solid var(--secondary-color);
+            border-radius: 4px;
+        }
+
+        .sambutan-kepsek p {
+            margin-bottom: 15px;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(45, 106, 79, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #718096;
+            margin-top: 15px;
+        }
+        .btn-secondary:hover {
+            background-color: #4a5568;
+        }
+
+        /* Page Cek Akun */
+        .hidden {
+            display: none;
+        }
+
+        .form-group {
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-group input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .info-note {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Notifikasi & Hasil */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .alert-danger {
+            background-color: #fed7d7;
+            color: #9b2c2c;
+            border: 1px solid #feb2b2;
+        }
+
+        .result-card {
+            background: #edf2f7;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .result-value {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .region-info {
+            background-color: #e6fffa;
+            border: 1px solid #b2f5ea;
+            color: #006d77;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .spmb-link {
+            display: block;
+            margin-top: 15px;
+            background-color: #319795;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .spmb-link:hover {
+            background-color: #234e52;
+        }
+
+        /* Admin Table */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e0;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f7fafc;
+        }
+
+        @media (max-width: 600px) {
+            .header-title { font-size: 1.2rem; }
+            .container { padding: 15px; }
+            .result-row { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-container">
+        
+        <div id="page-welcome">
+            <h1 class="header-title">Pemberitahuan Akun Login Siswa SDIT ANNIHAYAH untuk SPMB ke SMP</h1>
+            
+            <div class="sambutan-kepsek">
+                <p><strong>Assalamu'alaikum Warahmatullahi Wabarakatuh,</strong></p>
+                <p>Puji dan syukur senantiasa kita panjatkan kehadirat Allah SWT atas segala nikmat dan karunia-Nya. Selawat serta salam semoga tetap tercurah kepada junjungan kita Nabi Muhammad SAW.</p>
+                <p>Sehubungan dengan dimulainya tahapan Seleksi Penerimaan Murid Baru (SPMB) online menuju jenjang Sekolah Menengah Pertama (SMP) Tahun Ajaran 2026/2027, kami pihak sekolah mengimbau kepada seluruh orang tua/wali murid kelas VI SDIT ANNIHAYAH untuk dapat mempersiapkan data login putra-putrinya dengan seksama.</p>
+                <p>Halaman sistem informasi ini disediakan khusus untuk membantu mempermudah Ayah/Bunda dan para siswa sekalian dalam melakukan pengecekan data akun resmi (NISN dan Password) yang nantinya wajib digunakan pada portal pendaftaran eksternal resmi kabupaten.</p>
+                <p>Silakan klik tombol menu pengecekan di bawah ini, kemudian masukkan nomor NISN siswa yang bersangkutan dengan teliti guna memunculkan informasi detail akun login masing-masing.</p>
+                <p>Demikian pemberitahuan ini kami sampaikan. Atas perhatian, kerja sama, dan komitmen Bapak/Ibu sekalian, kami ucapkan terima kasih yang sebesar-besarnya. Semoga Allah SWT memberikan kelancaran bagi putra-putri kita semua.</p>
+                <p><strong>Wassalamu'alaikum Warahmatullahi Wabarakatuh,</strong></p>
+                <br>
+                <p style="text-align: right;"><strong>Kepala Sekolah SDIT ANNIHAYAH</strong></p>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn" onclick="switchPage('page-search')">➜ Cek Password</button>
+            </div>
+        </div>
+
+        <div id="page-search" class="hidden">
+            <h1 class="header-title">Menu Pengecekan Akun Siswa</h1>
+            
+            <div class="form-group">
+                <label for="nisn-input">Masukkan NISN Siswa :</label>
+                <input type="text" id="nisn-input" placeholder="Contoh: 3146403579" autocomplete="off">
+                <p class="info-note">masukan NISN dan Password untuk login SPMB</p>
+                
+                <div class="btn-container" style="margin-top: 15px;">
+                    <button class="btn" onclick="prosesCekAkun()">Cek Akun Sekarang</button>
+                </div>
+            </div>
+
+            <div id="error-message" class="alert alert-danger hidden"></div>
+
+            <div id="result-container" class="result-card hidden">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px; text-align: center;">DATA AKUN LOGIN SISWA</h3>
+                <div class="result-row">
+                    <span class="result-label">Nama Siswa</span>
+                    <span class="result-value" id="res-nama"></span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">NISN</span>
+                    <span class="result-value" id="res-nisn"></span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Password Login</span>
+                    <span class="result-value" id="res-pass" style="color: #e53e3e; font-family: monospace; font-size: 1.1rem;"></span>
+                </div>
+
+                <div class="region-info">
+                    Sistem ini khusus untuk Login SPMB online ke SMP wilayah Kabupaten Karawang Saja.
+                    <a href="http://spmb.karawangkab.go.id" target="_blank" class="spmb-link">Klik di Sini Untuk Menuju Link Online Portal SPMB Kabupaten</a>
+                </div>
+            </div>
+
+            <div id="admin-container" class="hidden">
+                <h3 style="color: var(--primary-color); margin-bottom: 10px;">DATA KESELURUHAN SISWA (MODE ADMIN)</h3>
+                <div class="table-responsive">
+                    <table id="admin-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Siswa</th>
+                                <th>NISN</th>
+                                <th>Password Login</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn btn-secondary" onclick="backToWelcome()">Kembali ke Depan</button>
+            </div>
+        </div>
+
+        <div id="time-restriction-screen">
+            <h2>Akses Ditutup sementara</h2>
+            <p>Pemberitahuan belum dimulai, harap dicek sesuai waktu yang telah ditentukan.</p>
+            <p style="margin-top: 10px; font-weight: bold; color: var(--secondary-color);">
+                Waktu Operasional Sistem: 07:00 s.d 21:00 WIB
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        // DATABASE SISWA SDIT ANNIHAYAH T.A 2026/2027
+        const studentDatabase = [
+            { nama: "ABDULLAH MUZZAMMIL SIDIQ", nisn: "3146403579", pass: "HYR4dK8z*" },
+            { nama: "AFIFAH FAKHIRAH SHAKILA", nisn: "3133033411", pass: "awEfx4cL*" },
+            { nama: "AKBAR MAULANA RAMADHAN", nisn: "0138122770", pass: "S4mAXqZn*" },
+            { nama: "ALIKA AFIFATUL AISYAH", nisn: "3149327444", pass: "cWJSB7Ts*" },
+            { nama: "ALLEA AZZAHRA SOPIAN PUTRI", nisn: "3138019015", pass: "yFa2kqbn*" },
+            { nama: "ALMEERA OKTAVIANI", nisn: "3132072859", pass: "s4AwpcFU*" },
+            { nama: "ALYA NAOMI SAHARA", nisn: "3146037802", pass: "hsFyz6Nq*" },
+            { nama: "ANDROMEDA ANGGITA BAYU LAKSANA", nisn: "0136119835", pass: "3BhVDK6n*" },
+            { nama: "AQILAH AZKA BUSTOMI", nisn: "3131312028", pass: "69JeCqcn*" },
+            { nama: "AZKA BUDIMAN", nisn: "0134623078", pass: "xs5uV6f9*" },
+            { nama: "AZZRA MAHESA REVALDO", nisn: "3136764206", pass: "gdmwfs5a*" },
+            { nama: "BIANCA ADHINA PUTRI", nisn: "3136753196", pass: "f5wumr9d*" },
+            { nama: "DAFFA NAUFAL ALGHIFARI", nisn: "0146771632", pass: "Z72JWzcy*" },
+            { nama: "DAFFA RIFQI AISY SOFYAN", nisn: "3136721253", pass: "eKUzXrAb*" },
+            { nama: "DAUD AZKA LUGINA", nisn: "3145043583", pass: "HhfDJt7q*" },
+            { nama: "DEANDRA AHMAD PRAJA", nisn: "0142682864", pass: "hGQzWNVH*" },
+            { nama: "DELENA PUTRI", nisn: "3134087491", pass: "VsC5p3JE*" },
+            { nama: "DZULFA KHAIRUNISA NUR FAHMI", nisn: "0142239224", pass: "WH2XBuge*" },
+            { nama: "DZULPHADANIAL", nisn: "0133655336", pass: "KpMxmvTb*" },
+            { nama: "FAHRI NURDIAN SYAH", nisn: "0144943722", pass: "VsJh3xnR*" },
+            { nama: "FALIH FRASSETIYA SULAIMAN", nisn: "3123678731", pass: "dr4BDecp*" },
+            { nama: "FATHAN NATA ALAMSYAH", nisn: "3141628304", pass: "jusb89T6*" },
+            { nama: "FAUZIA RAFIFA", nisn: "3136500259", pass: "5pc9FuxU*" },
+            { nama: "FIZAH RANIA PUTRI", nisn: "0136290134", pass: "4S9sEknz*" },
+            { nama: "GEMA BAWAZIR", nisn: "0148536090", pass: "LnPcAykf*" },
+            { nama: "HANDI RASYIDIN", nisn: "0134596070", pass: "Mjx2mtS5*" },
+            { nama: "INDIRA RAHAYU PRAMUDIANA", nisn: "3136240037", pass: "rvyS5b46*" },
+            { nama: "JENAL AGUSTIAN", nisn: "0132882470", pass: "K5rHGDEX*" },
+            { nama: "KHANSA NAZIHA BILQIS", nisn: "0137019907", pass: "bAP49z3F*" },
+            { nama: "LARISSA DIANTI PUTRI", nisn: "0142927506", pass: "RjPsrFfT*" },
+            { nama: "MUHAMAD ARSYAD ZAIDAN", nisn: "3139003916", pass: "ydp4D5af*" },
+            { nama: "MUHAMAD NAHWAN AKMAL", nisn: "3135022657", pass: "pCMysQcP*" },
+            { nama: "MUHAMMAD ARTHUR ABRISAM", nisn: "0138782761", pass: "SFNprTuH*" },
+            { nama: "MUHAMMAD NAUFAL AIDAN SYAHM", nisn: "0131880192", pass: "spHPXTdW*" },
+            { nama: "MUHAMMAD ROOFI TAUFIK", nisn: "3142506159", pass: "6RA2YmpQ*" },
+            { nama: "NABIL AZMI AUFA RAMADHAN", nisn: "0138516626", pass: "kvREHe8A*" },
+            { nama: "NAYLA HANUN", nisn: "3132769426", pass: "prtFfPJg*" },
+            { nama: "NENG HADYANA NAYLA ZULFA HIDAYAT", nisn: "3149372460", pass: "gXfrxcG3*" },
+            { nama: "NINDYA SALSABILA ZHAFIRA", nisn: "0135275176", pass: "8ajFG3tA*" },
+            { nama: "NURMAYA MAULIDA", nisn: "0147157033", pass: "R8vPEHSe*" },
+            { nama: "RAFFAEL JULIANO KURNIAWAN", nisn: "3136162162", pass: "yBG2H7aQ*" },
+            { nama: "RASYA FADILAH RADIYANTO", nisn: "3130391858", pass: "Dkx9URsL*" },
+            { nama: "RATU AULIA IZZATUNNISA", nisn: "3132985331", pass: "7T6WZFth*" },
+            { nama: "RIZAL HADIZAN WIGUNA", nisn: "3131642898", pass: "8Dpf2SAM*" },
+            { nama: "RIZFHA PUTRY RANNISHA", integrate: "", nisn: "3139698158", pass: "KRbVL4a7*" },
+            { nama: "RYU ZULFIKAR FAIRUZ", nisn: "3131156451", pass: "DndJFTWN*" },
+            { nama: "SHINTA MAHARANI", nisn: "3140224293", pass: "N8JwTX9c*" },
+            { nama: "SITI AKIFA NAILA WAHYUDI", nisn: "3141312869", pass: "USnaBDbq*" },
+            { nama: "SITI NUR ASYIPA", nisn: "0135435191", pass: "fWLsCJze*" },
+            { nama: "SUBAN BASTIAN", nisn: "0132067069", pass: "3UcXQu9x*" },
+            { nama: "SYABILA RAHMA PRATILAH", nisn: "0131301675", pass: "2Fyqt3Xh*" },
+            { nama: "SYAQILLA AULIA HIDAYAT", nisn: "0139254763", pass: "UvQbMCca*" },
+            { nama: "TSAMARA AISYAH UFAIRAH AZKIYA", nisn: "0138414926", pass: "TE34U5tb*" },
+            { nama: "YASMINE ADELIA", nisn: "3136130013", pass: "UZj987B4*" },
+            { nama: "ZAFIRAH AQMAR", nisn: "0137786748", pass: "Zu8e4Uax*" },
+            { nama: "ZAHRA NUR FAHIRA", nisn: "0134736644", pass: "fW9g6Lm7*" }
+        ];
+
+        // 1. CEK BATASAN WAKTU KERJA (07:00 - 21:00 WIB)
+        function periksaWaktuKerja() {
+            const sekarang = new Date();
+            
+            // Konversi manual/menyesuaikan waktu ke WIB jika berjalan lokal di komputer pengguna luar zona WIB
+            // Untuk kenyamanan sistem secara umum, kita gunakan jam saat ini dari device user
+            const jam = sekarang.getHours();
+
+            if (jam < 7 || jam >= 21) {
+                // Sembunyikan isi welcome dan search, tampilkan layar restriksi jam
+                document.getElementById('page-welcome').style.display = 'none';
+                document.getElementById('page-search').style.display = 'none';
+                document.getElementById('time-restriction-screen').style.display = 'block';
+                return false;
+            }
+            return true;
+        }
+
+        // Jalankan fungsi cek waktu saat web pertama kali di-load
+        window.onload = function() {
+            periksaWaktuKerja();
+            generateAdminTable();
+        };
+
+        // Navigasi Pindah Halaman
+        function switchPage(pageId) {
+            // Selalu validasi waktu setiap kali tombol diklik/aksi dipicu
+            if(!periksaWaktuKerja()) return;
+
+            if(pageId === 'page-search') {
+                document.getElementById('page-welcome').classList.add('hidden');
+                document.getElementById('page-search').classList.remove('hidden');
+            }
+        }
+
+        function backToWelcome() {
+            if(!periksaWaktuKerja()) return;
+            
+            document.getElementById('page-search').classList.add('hidden');
+            document.getElementById('page-welcome').classList.remove('hidden');
+            
+            // Reset input dan hasil
+            document.getElementById('nisn-input').value = "";
+            resetHasil();
+        }
+
+        function resetHasil() {
+            document.getElementById('error-message').classList.add('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('admin-container').classList.add('hidden');
+        }
+
+        // PROSES PENGECEKAN AKUN
+        function prosesCekAkun() {
+            if(!periksaWaktuKerja()) return;
+
+            const inputVal = document.getElementById('nisn-input').value.trim();
+            resetHasil();
+
+            if(inputVal === "") {
+                tampilkanError("Harap masukkan NISN Anda terlebih dahulu.");
+                return;
+            }
+
+            // 2. CEK MODE ADMIN ("ADMIN" atau "admin")
+            if(inputVal === "ADMIN" || inputVal === "admin") {
+                document.getElementById('admin-container').classList.remove('hidden');
+                return;
+            }
+
+            // 3. CARI SISWA BERDASARKAN NISN
+            const siswaDitemukan = studentDatabase.find(siswa => siswa.nisn === inputVal);
+
+            if(siswaDitemukan) {
+                // Tampilkan data individu dan Link SPMB
+                document.getElementById('res-nama').innerText = siswaDitemukan.nama;
+                document.getElementById('res-nisn').innerText = siswaDitemukan.nisn;
+                document.getElementById('res-pass').innerText = siswaDitemukan.pass;
+                
+                document.getElementById('result-container').classList.remove('hidden');
+            } else {
+                // 4. KONDISI JIKA NISN TIDAK DITEMUKAN
+                tampilkanError("NISN Tidak ditemukan, harap cek kembali NISN Anda");
+            }
+        }
+
+        function tampilkanError(pesan) {
+            const errDiv = document.getElementById('error-message');
+            errDiv.innerText = pesan;
+            errDiv.classList.remove('hidden');
+        }
+
+        // FUNGSI MEMBUAT TABEL KESELURUHAN UNTUK ADMIN
+        function generateAdminTable() {
+            const tbody = document.getElementById('admin-table-body');
+            tbody.innerHTML = "";
+            
+            studentDatabase.forEach((siswa, index) => {
+                const tr = document.createElement('tr');
+                
+                tr.innerHTML = `
+                    <td style="text-align: center; font-weight: bold;">${index + 1}</td>
+                    <td>${siswa.nama}</td>
+                    <td style="font-family: monospace;">${siswa.nisn}</td>
+                    <td style="font-family: monospace; color: #e53e3e; font-weight: bold;">${siswa.pass}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+    </script>
+</body>
+</html>
